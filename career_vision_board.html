@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Career Vision Board — Technical Analyst</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+  :root {
+    --surface-0: #f0ede8;
+    --surface-1: #f7f5f2;
+    --surface-2: #ffffff;
+    --border: rgba(0,0,0,0.10);
+    --border-strong: rgba(0,0,0,0.22);
+    --text-primary: #1a1a18;
+    --text-secondary: #5c5c57;
+    --text-muted: #9a9a94;
+    --radius: 8px;
+    --bg-accent: #e6f1fb;
+    --border-accent: #85b7eb;
+    --text-accent: #185fa5;
+    --bg-success: #eaf3de;
+    --border-success: #97c459;
+    --text-success: #3b6d11;
+    --bg-warning: #faeeda;
+    --border-warning: #ef9f27;
+    --text-warning: #854f0b;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--surface-0);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    color: var(--text-primary);
+    padding: 2.5rem;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  .vb-header {
+    border-left: 3px solid var(--border-accent);
+    padding-left: 1.25rem;
+    margin-bottom: 2rem;
+  }
+  .vb-role {
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--text-primary);
+    margin: 0 0 4px;
+  }
+  .vb-tagline {
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  .vb-section-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin: 0 0 0.75rem;
+  }
+
+  .vb-positioning {
+    background: var(--surface-1);
+    border: 0.5px solid var(--border);
+    border-radius: 12px;
+    padding: 1.25rem;
+    margin-bottom: 1.75rem;
+  }
+  .vb-pos-inner {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+  }
+  .vb-pos-text { flex: 1; }
+  .vb-pos-title {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text-primary);
+    margin: 0 0 8px;
+  }
+  .vb-pos-desc {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  .vb-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 1.75rem;
+  }
+  .vb-card {
+    background: var(--surface-1);
+    border: 0.5px solid var(--border);
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+  }
+  .vb-card-title {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-primary);
+    margin: 0 0 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .vb-card-icon {
+    font-size: 16px;
+    color: var(--text-accent);
+  }
+  .vb-pill-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .vb-pill {
+    font-size: 12px;
+    color: var(--text-secondary);
+    background: var(--surface-0);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 5px 10px;
+    line-height: 1.4;
+  }
+  .vb-pill strong {
+    color: var(--text-primary);
+    font-weight: 500;
+  }
+
+  .vb-proof {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 1.75rem;
+  }
+  .vb-proof-card {
+    background: var(--surface-1);
+    border: 0.5px solid var(--border);
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+  }
+  .vb-proof-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--text-accent);
+    margin: 0 0 6px;
+  }
+  .vb-proof-name {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-primary);
+    margin: 0 0 6px;
+  }
+  .vb-proof-tech {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  .vb-horizon {
+    background: var(--surface-1);
+    border: 0.5px solid var(--border);
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+  }
+  .vb-steps {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin-top: 0.75rem;
+  }
+  .vb-step { display: flex; flex-direction: column; gap: 4px; }
+  .vb-step-time {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .vb-step-desc {
+    font-size: 12px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+</style>
+</head>
+<body>
+
+  <div class="vb-header">
+    <p class="vb-role">Technical Analyst — SA Banking</p>
+    <p class="vb-tagline">Analytics fluency + bounded data science + banking domain knowledge.<br>Builds things that get used, speaks both data and business.</p>
+  </div>
+
+  <div class="vb-positioning">
+    <p class="vb-section-label">Where I sit</p>
+    <div class="vb-pos-inner">
+      <svg width="220" height="130" viewBox="0 0 220 130" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0">
+        <ellipse cx="90" cy="62" rx="72" ry="42" fill="#e6f1fb" stroke="#85b7eb" stroke-width="0.8" opacity="0.7"/>
+        <ellipse cx="148" cy="62" rx="72" ry="42" fill="#eaf3de" stroke="#97c459" stroke-width="0.8" opacity="0.7"/>
+        <ellipse cx="119" cy="95" rx="72" ry="38" fill="#faeeda" stroke="#ef9f27" stroke-width="0.8" opacity="0.7"/>
+        <text x="58" y="52" font-size="10" font-weight="500" fill="#185fa5" text-anchor="middle" font-family="-apple-system,sans-serif">Analytics</text>
+        <text x="58" y="65" font-size="10" fill="#185fa5" text-anchor="middle" font-family="-apple-system,sans-serif">SQL · Stats</text>
+        <text x="178" y="52" font-size="10" font-weight="500" fill="#3b6d11" text-anchor="middle" font-family="-apple-system,sans-serif">Data</text>
+        <text x="178" y="65" font-size="10" fill="#3b6d11" text-anchor="middle" font-family="-apple-system,sans-serif">Science</text>
+        <text x="119" y="122" font-size="10" font-weight="500" fill="#854f0b" text-anchor="middle" font-family="-apple-system,sans-serif">Banking Domain</text>
+        <rect x="88" y="66" width="64" height="22" rx="4" fill="#ffffff" stroke="rgba(0,0,0,0.22)" stroke-width="0.8"/>
+        <text x="120" y="80" font-size="10" font-weight="500" fill="#1a1a18" text-anchor="middle" font-family="-apple-system,sans-serif">Technical</text>
+        <text x="120" y="92" font-size="10" font-weight="500" fill="#1a1a18" text-anchor="middle" font-family="-apple-system,sans-serif">Analyst</text>
+      </svg>
+      <div class="vb-pos-text">
+        <p class="vb-pos-title">Deliberately not DE, not pure DS</p>
+        <p class="vb-pos-desc">The target profile is the analyst who can work end-to-end: take a business question, move through the data, and produce something a stakeholder acts on. Strong SQL and PySpark for the heavy lifting. Enough modeling to interpret and validate. Banking context that makes the numbers mean something.</p>
+      </div>
+    </div>
+  </div>
+
+  <p class="vb-section-label">Skill pillars</p>
+  <div class="vb-grid">
+    <div class="vb-card">
+      <p class="vb-card-title"><i class="ti ti-database vb-card-icon" aria-hidden="true"></i>SQL</p>
+      <div class="vb-pill-list">
+        <div class="vb-pill"><strong>Window functions</strong> — current focus</div>
+        <div class="vb-pill"><strong>CTEs</strong> — complex query structure</div>
+        <div class="vb-pill"><strong>Spark SQL</strong> — Delta + partitioning</div>
+        <div class="vb-pill">Query optimization next</div>
+      </div>
+    </div>
+    <div class="vb-card">
+      <p class="vb-card-title"><i class="ti ti-code vb-card-icon" aria-hidden="true"></i>Python</p>
+      <div class="vb-pill-list">
+        <div class="vb-pill"><strong>PySpark</strong> — primary at Databricks scale</div>
+        <div class="vb-pill"><strong>pandas</strong> — last-mile EDA</div>
+        <div class="vb-pill"><strong>Functions + error handling</strong></div>
+        <div class="vb-pill">scikit-learn for model evaluation</div>
+      </div>
+    </div>
+    <div class="vb-card">
+      <p class="vb-card-title"><i class="ti ti-chart-bar vb-card-icon" aria-hidden="true"></i>Analytics + DS</p>
+      <div class="vb-pill-list">
+        <div class="vb-pill"><strong>Stats reasoning</strong> — distributions, testing</div>
+        <div class="vb-pill"><strong>Clustering</strong> — DBSCAN in production</div>
+        <div class="vb-pill"><strong>Model evaluation</strong> — precision, ROC-AUC</div>
+        <div class="vb-pill">Experiment design basics</div>
+      </div>
+    </div>
+  </div>
+
+  <p class="vb-section-label">Live proof points</p>
+  <div class="vb-proof">
+    <div class="vb-proof-card">
+      <p class="vb-proof-label">Production · Stakeholder-facing</p>
+      <p class="vb-proof-name">Interest Rates Tracker</p>
+      <p class="vb-proof-tech">Streamlit on Databricks Apps · BeautifulSoup parsers for 9 SA banks · Delta table with LAG-based SQL alerting · openpyxl + PowerPoint output</p>
+    </div>
+    <div class="vb-proof-card">
+      <p class="vb-proof-label">In progress · Analytical</p>
+      <p class="vb-proof-name">Product Stickiness Analysis</p>
+      <p class="vb-proof-tech">DBSCAN clustering · customer segmentation by tenure attributes · three-person team with branch protection on GitHub</p>
+    </div>
+  </div>
+
+  <div class="vb-horizon">
+    <p class="vb-section-label" style="margin-bottom:0.5rem">Six-month trajectory</p>
+    <div class="vb-steps">
+      <div class="vb-step">
+        <span class="vb-step-time">Now → 2 months</span>
+        <span class="vb-step-desc">SQL window functions solid. PySpark DataFrame API fluent. Both current projects extended toward business consumption.</span>
+      </div>
+      <div class="vb-step">
+        <span class="vb-step-time">2 → 4 months</span>
+        <span class="vb-step-desc">Statistical reasoning applied to real outputs. Model evaluation literacy. Banking domain — NIM, IFRS 9, credit risk basics.</span>
+      </div>
+      <div class="vb-step">
+        <span class="vb-step-time">4 → 6 months</span>
+        <span class="vb-step-desc">End-to-end ownership of at least one analysis. Databricks certification. Analyst who speaks to both data and business stakeholders confidently.</span>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
